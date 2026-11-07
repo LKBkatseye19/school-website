@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <head>
    <link rel="stylesheet" href="styles.css">
+   <script src="script.js"></script>
 </head>
 
 <body>
@@ -44,16 +45,168 @@
 <hr>
 
 <h3>Timer</h3>
-<button>🔼</button>
-<button>🔽</button>
-<button>🛑 stop </button>
-<button>🔁 restet</button>
+<h4 id="timer">00:00</h4>
+<button id="up">🔼</button>
+<button id="down">🔽</button>
+<button id="start">▶️ start</button>
+<button id="stop">🛑 stop</button>
+<button id="reset">🔄 reset</button>
+
+
+<script>
+  const initialSeconds = 0;
+  let totalSeconds = initialSeconds;
+  let countdown = null; // holds the interval ID, null means "not running"
+
+  const timerElement = document.getElementById('timer');
+  const startButton = document.getElementById('start');
+  const stopButton = document.getElementById('stop');
+  const resetButton = document.getElementById('reset');
+
+  const upButton = document.getElementById('up');
+  const downButton = document.getElementById('down');
+
+  function render() {
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
+    if (seconds < 10) seconds = '0' + seconds;
+    if (minutes < 10) minutes = '0' + minutes;
+    timerElement.textContent = minutes + ':' + seconds;
+  }
+
+  function updateTimer() {
+    if (totalSeconds <= 0) {
+      stopTimer();
+      timerElement.textContent = "Time's up!";
+      return;
+    }
+    totalSeconds--;
+    render();
+  }
+
+  function startTimer() {
+    if (countdown !== null) return;      // already running, don't start a second interval
+    if (totalSeconds <= 0) return;       // nothing left to count down
+    countdown = setInterval(updateTimer, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(countdown);
+    countdown = null;
+  }
+
+  function resetTimer() {
+    stopTimer();
+    totalSeconds = initialSeconds;
+    render();
+  }
+
+  startButton.addEventListener('click', startTimer);
+  stopButton.addEventListener('click', stopTimer);
+  resetButton.addEventListener('click', resetTimer);
+  
+
+upButton.addEventListener('click', () => {
+    totalSeconds += 60; // Add 1 minute
+    render();
+});
+
+downButton.addEventListener('click', () => {
+    if (totalSeconds >= 60) {
+        totalSeconds -= 60; // Remove 1 minute
+        render();
+    }
+});
+</script>
 
 <h3>stopwatch</h3>
+<h4 id="stopwatch">00:00</h4>
+<button id="start1">▶️ start</button>
+<button id="stop1">🛑 stop</button>
+<button id="reset1">🔄 reset</button>
+
+<script>
+  let elapsedSeconds = 0;
+  let stopwatchInterval = null; // null means "not running"
+
+  const stopwatchElement = document.getElementById('stopwatch');
+  const start1 = document.getElementById('start1');
+  const stop1 = document.getElementById('stop1');
+  const reset1 = document.getElementById('reset1');
+
+  function renderStopwatch() {
+    let minutes = Math.floor(elapsedSeconds / 60);
+    let seconds = elapsedSeconds % 60;
+    if (minutes < 10) minutes = '0' + minutes;
+    if (seconds < 10) seconds = '0' + seconds;
+    stopwatchElement.textContent = minutes + ':' + seconds;
+  }
+
+  function tickStopwatch() {
+    elapsedSeconds++;
+    renderStopwatch();
+  }
+
+  function startStopwatch() {
+    if (stopwatchInterval !== null) return; // already running
+    stopwatchInterval = setInterval(tickStopwatch, 1000);
+  }
+
+  function stopStopwatch() {
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
+  }
+
+  function resetStopwatch() {
+    stopStopwatch();
+    elapsedSeconds = 0;
+    renderStopwatch();
+  }
+
+  start1.addEventListener('click', startStopwatch);
+  stop1.addEventListener('click', stopStopwatch);
+  reset1.addEventListener('click', resetStopwatch);
+</script>
+
 
 <h3>sounds</h3>
-<button>⚪ noise</button>
-<button>🔥 noise</button>
-<button>🌊 noise</button>
-    
+<button id="white" data-src="audio/white.mp3">⚪ noise</button>
+<button id="fire" data-src="audio/fire.mp3">🔥 noise</button>
+<button id="water" data-src="audio/water.mp3">🌊 noise</button>
+
+<script>
+  const whiteNoise = new Audio('/audio/white.mp3');
+  const fire = new Audio('audio/fire.mp3');
+  const ocean = new Audio('audio/water.mp3');
+
+  whiteNoise.loop = true;
+  fire.loop = true;
+  ocean.loop = true;
+
+  const whiteNoiseBtn = document.getElementById('white');
+  const fireBtn = document.getElementById('fire');
+  const oceanBtn = document.getElementById('water');
+
+  function toggleSound(audio, button) {
+    if (audio.paused) {
+      audio.play();
+      button.classList.add('playing');
+    } else {
+      audio.pause();
+      button.classList.remove('playing');
+    }
+  }
+
+  whiteNoiseBtn.addEventListener('click', function () {
+    toggleSound(whiteNoise, whiteNoiseBtn);
+  });
+
+  fireBtn.addEventListener('click', function () {
+    toggleSound(fire, fireBtn);
+  });
+
+  oceanBtn.addEventListener('click', function () {
+    toggleSound(ocean, oceanBtn);
+  });
+</script>
 </body>
