@@ -1,9 +1,4 @@
-const data = {
-  startButtonHasListener: !!document.getElementById('start'),
-  // We can't easily check for listeners, but we can check if the script.js might be failing due to DOM timing.
-  readyState: document.readyState,
-};
-
+// index.html (Home Screen)
 function CHARGE(){
     window.alert("CHARGE YOUR CHROMBOOK OR IPAD NOW!!!!!!!")
 } 
@@ -21,68 +16,143 @@ function BookN(){
     window.alert("okay cool just skip the the things below")
 }
 
+// index2.html (Homework Helper)
+// Timer
+const initialSeconds = 0;
+let totalSeconds = initialSeconds;
+let countdown = null; // holds the interval ID, null means "not running"
 
-// const initialSeconds = 0;
-// let totalSeconds = initialSeconds;
-// let countdown = null; // holds the interval ID, null means "not running"
+const timerElement = document.getElementById('timer');
+const startButton = document.getElementById('start');
+const stopButton = document.getElementById('stop');
+const resetButton = document.getElementById('reset');
 
-// const timerElement = document.getElementById('timer');
-// const startButton = document.getElementById('start');
-// const stopButton = document.getElementById('stop');
-// const resetButton = document.getElementById('reset');
+const upButton = document.getElementById('up');
+const downButton = document.getElementById('down');
 
-// const upButton = document.getElementById('up');
-// const downButton = document.getElementById('down');
+function render() {
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
+    if (seconds < 10) seconds = '0' + seconds;
+    if (minutes < 10) minutes = '0' + minutes;
+    timerElement.innerHTML = minutes + ':' + seconds;
+}
 
-// function render() {
-//     let minutes = Math.floor(totalSeconds / 60);
-//     let seconds = totalSeconds % 60;
-//     if (seconds < 10) seconds = '0' + seconds;
-//     if (minutes < 10) minutes = '0' + minutes;
-//     timerElement.textContent = minutes + ':' + seconds;
-// }
+function updateTimer() {
+if (totalSeconds <= 0) {
+    stopTimer();
+    timerElement.innerHTML = "Time's up!";
+    return;
+}
+totalSeconds--;
+render();
+}
 
-// function updateTimer() {
-// if (totalSeconds <= 0) {
-//     stopTimer();
-//     timerElement.textContent = "Time's up!";
-//     return;
-// }
-// totalSeconds--;
-// render();
-// }
+function startTimer() {
+    if (countdown !== null) return;      // already running, don't start a second interval
+    if (totalSeconds <= 0) return;       // nothing left to count down
+    countdown = setInterval(updateTimer, 1000);
+}
 
-// function startTimer() {
-//     if (countdown !== null) return;      // already running, don't start a second interval
-//     if (totalSeconds <= 0) return;       // nothing left to count down
-//     countdown = setInterval(updateTimer, 1000);
-// }
+function stopTimer() {
+    clearInterval(countdown);
+    countdown = null;
+}
 
-// function stopTimer() {
-//     clearInterval(countdown);
-//     countdown = null;
-// }
+function resetTimer() {
+    stopTimer();
+    totalSeconds = initialSeconds;
+    render();
+}
+render();
 
-// function resetTimer() {
-//     stopTimer();
-//     totalSeconds = initialSeconds;
-//     render();
-// }
-// render();
+function increaseTimer() {
+    totalSeconds += 60; // Add 1 minute
+    render();
+};
 
-// // startButton.addEventListener('click', startTimer);
-// // stopButton.addEventListener('click', stopTimer);
-// // resetButton.addEventListener('click', resetTimer);
+function decreaseTimer() {
+    if (totalSeconds >= 60) {
+        totalSeconds -= 60; // Remove 1 minute
+        render();
+    }
+};
 
+startButton.addEventListener('click', startTimer);
+stopButton.addEventListener('click', stopTimer);
+resetButton.addEventListener('click', resetTimer);
+upButton.addEventListener('click', increaseTimer);
+downButton.addEventListener('click', decreaseTimer);
 
-// function increaseTimer() {
-//     totalSeconds += 60; // Add 1 minute
-//     render();
-// };
+// Stopwatch
+let elapsedSeconds = 0;
+let stopwatchInterval = null; // null means "not running"
 
-// function decreaseTimer() {
-//     if (totalSeconds >= 60) {
-//         totalSeconds -= 60; // Remove 1 minute
-//         render();
-//     }
-// };
+const stopwatchElement = document.getElementById('stopwatch');
+const start1 = document.getElementById('start1');
+const stop1 = document.getElementById('stop1');
+const reset1 = document.getElementById('reset1');
+
+function renderStopwatch() {
+let minutes = Math.floor(elapsedSeconds / 60);
+let seconds = elapsedSeconds % 60;
+    if (minutes < 10) minutes = '0' + minutes;
+    if (seconds < 10) seconds = '0' + seconds;
+    stopwatchElement.textContent = minutes + ':' + seconds;
+}
+
+function tickStopwatch() {
+    elapsedSeconds++;
+    renderStopwatch();
+}
+
+function startStopwatch() {
+if (stopwatchInterval !== null) return; // already running
+    stopwatchInterval = setInterval(tickStopwatch, 1000);
+}
+
+function stopStopwatch() {
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
+}
+
+function resetStopwatch() {
+    stopStopwatch();
+    elapsedSeconds = 0;
+    renderStopwatch();
+}
+
+start1.addEventListener('click', startStopwatch);
+stop1.addEventListener('click', stopStopwatch);
+reset1.addEventListener('click', resetStopwatch);
+
+// Music
+const sounds = [];
+
+document.querySelectorAll('.sound').forEach(function (button) {
+    const audio = new Audio(button.dataset.src);
+    audio.loop = true;
+    sounds.push({ audio: audio, button: button });
+
+    button.addEventListener('click', function () {
+        toggleSound(audio, button);
+    });
+});
+
+function stopAllSounds() {
+    sounds.forEach(function (sound) {
+        sound.audio.pause();
+        sound.button.classList.remove('playing');
+    });
+}
+
+function toggleSound(audio, button) {
+    if (audio.paused) {
+        stopAllSounds();          // silence everything else first
+        audio.play();
+        button.classList.add('playing');
+    } else {
+        audio.pause();
+        button.classList.remove('playing');
+    }
+}

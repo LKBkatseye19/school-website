@@ -4,13 +4,12 @@ body {
   background-size: cover;
 }
 
-.hwheaders{
-  display: flex;
-  gap:7em;
-  align-items: center;
+.hwsection{
+  width: fit-content;
 }
 
-
-#subj{
-  margin-left: 5em;
+.hwheaders{
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
 }
