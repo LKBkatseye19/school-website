@@ -1,3 +1,7 @@
+*{
+  box-sizing: border-box;
+}
+
 
 body {
   background-color: rgb(38, 114, 212);
@@ -12,4 +16,30 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
+}
+
+li {
+  display:inline-flex;
+}
+
+li a {
+  padding:1em;
+  text-decoration: none;
+  font-size: 25px;
+  border-radius: 20px;
+}
+
+ul{
+  width: 100%;
+  list-style-type: none;
+  list-style: none;
+  display:flex;
+  text-align: center;
+  justify-content: space-evenly;
+  background-color: rgb(167, 107, 240);
+  border-radius: 20px;
+}
+
+li a:hover{
+  background-color: rgb(194, 47, 47);
 }
