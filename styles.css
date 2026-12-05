@@ -4,12 +4,25 @@
 
 
 body {
-  background-color: rgb(38, 114, 212);
+  background-color: rgb(93, 46, 70);
   background-size: cover;
+  color:rgb(255, 140, 132);
+  align-content: center;
+  text-align: center;
 }
 
 .hwsection{
-  width: fit-content;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.subj{
+  padding-right: 1em;
+}
+
+.due{
+  padding-left: 1em;
 }
 
 .hwheaders{
@@ -36,10 +49,22 @@ ul{
   display:flex;
   text-align: center;
   justify-content: space-evenly;
-  background-color: rgb(167, 107, 240);
+  background-color: rgb(174, 163, 176);
   border-radius: 20px;
 }
 
 li a:hover{
-  background-color: rgb(194, 47, 47);
+  background-color: rgb(255, 140, 132);
+}
+
+button{
+  border-radius: 20px;
+  background-color:rgb(174, 163, 176);
+}
+
+
+.stationSchool{
+  width: 100%;
+  display:flex;
+  justify-content: space-evenly;
 }

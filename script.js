@@ -156,3 +156,37 @@ function toggleSound(audio, button) {
         button.classList.remove('playing');
     }
 }
+
+const saveBtn = document.getElementById("save1");
+const loadBtn = document.getElementById("load");
+const fields = document.querySelectorAll(".save");
+
+// Save all fields into an array by their position
+saveBtn.addEventListener("click", () => {
+    const formData = [];
+
+    fields.forEach(field => {
+        formData.push(field.value);
+    });
+
+    localStorage.setItem("savedFormData", JSON.stringify(formData));
+    alert("All fields saved!");
+});
+
+// Load saved array back into each input by position
+loadBtn.addEventListener("click", () => {
+    const savedString = localStorage.getItem("savedFormData");
+
+    if (!savedString) {
+        alert("No saved data found.");
+        return;
+    }
+
+    const formData = JSON.parse(savedString);
+
+    fields.forEach((field, index) => {
+        if (formData[index] !== undefined) {
+            field.value = formData[index];
+        }
+    });
+});
