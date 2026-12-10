@@ -1,82 +1,80 @@
 <!DOCTYPE html>
-<head>
-   <link rel="stylesheet" href="styles.css">
-   <script src="script.js" defer></script>
-</head>
+    <head>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    </head>
 
-<body>
-<nav>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index2.html">Homework helper</a></li>
-        <li><a href="index3.html">cheat sheets</a></li>
-    </ul>
-</nav>
+    <body>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index2.html">Homework helper</a></li>
+                <li><a href="index3.html">Cheat Sheets</a></li>
+            </ul>
+        </nav>
 
-<h3>do you have homework? If so write it down and then check the box once you have finished it.</h3>
-<div class="hwsection">
-<div class="subj">
-<h4>subject</h4>
-<input type="checkbox">
-<input type="text" class="save">
-<br>
-<input type="checkbox">
-<input type="text" class="save">
-<br>
-<input type="checkbox">
-<input type="text" class="save">
-<br>
-<input type="checkbox">
-<input type="text" class="save">
-<br>
-<input type="checkbox">
-<input type="text" class="save">
-<br>
-<input type="checkbox">
-<input type="text" class="save">
-<br>
-<input type="checkbox">
-<input type="text" class="save">
-<br>
-</div>
+        <h3>Do you have homework? If so write it down and then check the box once you have finished it.</h3>
+        <div class="hwsection">
+        <h3>Subject</h3>
+        <div class="row">
+        <input type="checkbox">
+        <input type="text" class="save">
+        <input type="date" class="save">
+        <br>
+        </div>
+        <div class="row">
+        <input type="checkbox">
+        <input type="text" class="save">
+        <input type="date" class="save">
+        </div>
+        <div class="row">
+        <input type="checkbox">
+        <input type="text" class="save">
+        <input type="date" class="save">
+        </div>
+        <div class="row">
+        <input type="checkbox">
+        <input type="text" class="save">
+        <input type="date" class="save">
+        </div>
+        <div class="row">
+        <input type="checkbox">
+        <input type="text" class="save">
+        <input type="date" class="save">
+        </div>
+        <div class="row">
+        <input type="checkbox">
+        <input type="text" class="save">
+        <input type="date" class="save">
+        </div>
+        <div class="row">
+        <input type="checkbox">
+        <input type="text" class="save">
+        <input type="date" class="save">
+        </div>
+        </div>
 
+        <br>
+        <h3>Timer</h3>
+        <h4 id="timer">00:00</h4>
+        <button id="up">🔼</button>
+        <button id="down">🔽</button>
+        <button id="start">▶️ start</button>
+        <button id="stop">🛑 stop</button>
+        <button id="reset">🔄 reset</button>
 
-<div class="due">
- <h4>due date</h4>
- <input type="text" class="save">
-<br>
- <input type="text" class="save">
-<br>
- <input type="text" class="save">
-<br>
- <input type="text" class="save">
-<br>
- <input type="text" class="save">
- <br>
- <input type="text" class="save">
-<br>
- <input type="text" class="save">
+        <br>
+        <h3>Stopwatch</h3>
+        <h4 id="stopwatch">00:00</h4>
+        <button id="start1">▶️ start</button>
+        <button id="stop1">🛑 stop</button>
+        <button id="reset1">🔄 reset</button>
 
-</div>
-</div>
+        <br>
+        <h3>Sounds</h3>
+        <button class="sound" data-src="audio/white.mp3">⚪ noise</button>
+        <button class="sound" data-src="audio/fire.mp3">🔥 noise</button>
+        <button class="sound" data-src="audio/water.mp3">🌊 noise</button>
 
-<h3>Timer</h3>
-<h4 id="timer">00:00</h4>
-<button id="up">🔼</button>
-<button id="down">🔽</button>
-<button id="start">▶️ start</button>
-<button id="stop">🛑 stop</button>
-<button id="reset">🔄 reset</button>
-
-<h3>stopwatch</h3>
-<h4 id="stopwatch">00:00</h4>
-<button id="start1">▶️ start</button>
-<button id="stop1">🛑 stop</button>
-<button id="reset1">🔄 reset</button>
-
-<h3>sounds</h3>
-<button class="sound" data-src="audio/white.mp3">⚪ noise</button>
-<button class="sound" data-src="audio/fire.mp3">🔥 noise</button>
-<button class="sound" data-src="audio/water.mp3">🌊 noise</button>
-
-</body>
+    </body>
+</html>

@@ -11,24 +11,25 @@ body {
   text-align: center;
 }
 
+.date input[type="text"], .date input[type="date"] {
+  width: 15em;
+}
+
 .hwsection{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.row {
   width: 100%;
   display: flex;
   justify-content: center;
 }
 
-.subj{
-  padding-right: 1em;
-}
-
-.due{
-  padding-left: 1em;
-}
-
-.hwheaders{
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
+.row input[type="text"] {
+  margin-right: 5em;
 }
 
 li {
